@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+	<link rel="stylesheet" href="button.css"/>
+	<link rel="stylesheet" href="StyleSheet.css"/>
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+	<title>Movie Seat Booking</title>
+  </head>
+
+<body>
+<h1 id="h" style="padding-right:460px;padding-bottom:650px;"> SKY CINEMA</h1>
+<br></br> <br></br> <br></br> <br></br> <br></br> <br></br> <br></br><br></br><br></br><br></br><br></br>
+<script> 
+function myFunction() {
+	  document.getElementById("myDropdown").classList.toggle("show");
+	}
+
+	// Close the dropdown menu if the user clicks outside of it
+	window.onclick = function(event) {
+	  if (!event.target.matches('.dropbtn')) {
+		var dropdowns = document.getElementsByClassName("dropdown-content");
+		var i;
+		for (i = 0; i < dropdowns.length; i++) {
+		  var openDropdown = dropdowns[i];
+		  if (openDropdown.classList.contains('show')) {
+			openDropdown.classList.remove('show');
+		  }
+		}
+	  }
+	}
+//for the total and number of items in the cart +adding to cart
+	var p = 0.0;
+	var counter = 0.0;
+
+	function AddProduct(element, pr)
+	{   window.alert("item has been sucessfully added to your cart!");
+		counter++;
+		var c = document.getElementById("itemno");
+		c.innerHTML = counter;
+		var t = document.getElementById("total");
+		p += parseFloat(pr);
+		t.innerHTML=" "+ p +" SAR";
+
+	}
+	
+/*
+//document.getElementByClassName("seat").addEventListener("click", colorchange());
+document.getElementByClassName("seat").onclick = function() {colorchange()};
+function colorchange(){
+	//element.style.backgroundColor = '#4AB346';
+	window.alert("Seat Selected");
+	//document.getElementByClassName("seat").onclick = function() {colorchange()};
+	//document.getElementByClassName("seat").style.backgroundColor = "green";
+	document.getElementById('VIP')="You have selected VIP seat for a price of SR.75";
+}
+onclick="colorchange()"
+*/
+
+//for color change when selecting the seats
+$(document).ready(function(){
+  $("div.seat:not(.sold)").click(function(){
+	$(this).css("background-color", "green");
+	$("#VIP").text("You have selected VIP seat for a price of SR.75");
+  });
+});
+
+
+/*
+$(document).ready(function(){
+$("div.seat").on("click", function(){
+  $(this).css("background-color", "green");
+});
+}); */
+
+</script>
+
+<div class="cinema">
+  <div class="movie-buttons"style="padding:20px;padding-top:40px;padding-left:55px;">
+	  <button onclick="myFunction()" class="dropbtn">Select Time</button>
+		<div id="myDropdown" class="dropdown-content">
+		<a href="SeatSelectionVIP.html">9:00AM to 11:35AM</a>
+		<a href="SeatSelectionVIP.html">3:00PM to 5:35PM</a>
+		<a href="SeatSelectionVIP.html">9:35PM to 11:00PM</a>
+		<a href="SeatSelectionVIP.html">12:00AM to 2:35AM</a>
+		</div>
+  </div>
+    <ul class="showcase">
+      <li>
+        <div class="available"></div>
+        <small>Available</small>
+      </li>
+      <li>
+        <div class="seat selected"></div>
+        <small>Selected</small>
+      </li>
+      <li>
+        <div class="seat sold"></div>
+        <small>Sold</small>
+      </li>
+    </ul>
+    <div class="container">
+      <div class="screen"></div>
+
+<h3><center>VIP</center></h3>
+<div class="seating" style="padding-left:35px;">
+      <div class="row">
+        <div class="seat sold"></div>
+        <div class="seat sold"></div>
+       <div class="seat" ></div> 
+        <div class="seat"></div>
+        <div class="seat"></div>
+        <div class="seat sold"></div>
+        
+      </div>
+      <div class="row">
+        <div class="seat"></div>
+        <div class="seat"></div>
+        <div class="seat"></div>
+        <div class="seat"></div>
+        <div class="seat sold"></div>
+        <div class="seat sold"></div>
+      </div>
+       <div class="row">
+        <div class="seat"></div>
+        <div class="seat"></div>
+        <div class="seat sold"></div>
+        <div class="seat sold"></div>
+        <div class="seat sold"></div>
+        <div class="seat"></div>
+       
+      </div>
+	  
+ </div>
+    </div>
+</div>
+
+    <p id="VIP" style="padding-top:10px;">
+      You have selected 0 seats
+    </p> 
+	
+	<div style="padding-top:10px;"><button onclick="AddProduct(this, 75)"> Add to Cart </button></div><!-- hide this when nothing is selected, show when seat is selected -->
+	<script src="seat.js"></script>
+	<br> <br>
+	
+	<div style="padding-top:20px;" >
+	<div class="cart" style="width:250px ;">
+          <p style="text-align:left; color: black; font-family: 'Playfair Display SC', serif;">My Cart:
+          <br>Number of seats selected: <span id = "itemno" style="font-family: 'Playfair Display SC', serif;"></span> 
+          <br>Total price: <span id = "total" style="font-family: 'Playfair Display SC', serif;"></span> </p>
+    </div> </div>
+	
+	<br></br>
+<button style="border-style:inset;"><a href="Ticket.html"style="text-decoration:none;padding:10px;padding-top:20px;padding-bottom:20px;
+										font-weight:bold;">  Proceed to checkout </a></button>
+    <script src="script.js"></script>
+	
+   <br></br>
+	 <a href="SeatSelectionVIP.html" style="text-decoration:none;" >Click here to view Standard Gold and Premium Seats</a> 
+    
+  </body>
+<br></br>
+ 
+<div id="f1">
+ <a href="SelectSeats.html"> Back </a>
+ 
+ <p>COPYRIGHT &copy; 2023 SKY CINEMA ALL RIGHT RESERVED</p></div>
+
+</html>

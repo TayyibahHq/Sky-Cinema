@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+	<link rel="stylesheet" href="button.css"/>
+	<link rel="stylesheet" href="StyleSheet.css"/>
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+	<title>Movie Seat Booking</title>
+  </head>
+
+<body>
+<a href="index.html"><img src="catalog pictures/SkyCinema.jpeg" class="img1" height="25px" ></a>
+<h1 id="h" style="padding-right:460px;padding-bottom:650px;" style="width:100%;"> SKY CINEMA</h1>
+
+<div class='menu-bar'>
+<ul>
+	<li class="menu-button"><a href="index.html">Home </a></li>
+	<li class="menu-button"><a href="Catalog.html">Movie Catalog </a>
+				<div class="sub-menu-1">
+					<ul>
+                        <li><a href="Now Showing.html">Now Showing</a></li>
+                        <li><a href="Coming Soon.html">Coming Soon</a></li>
+                    </ul>
+                </div>
+	</li>
+	<li class="menu-button"><a href ="Survey.html">Rate Us </a></li>
+	<li class="menu-button"> <a href="Signup-Login.html">Sign up/Log in </a>
+			<div class="sub-menu-1">
+				<ul>
+                        <li><a href="signup.html">Sign Up</a></li>
+                        <li><a href="login.html">Log in</a></li>
+                </ul>
+			</div>
+	</li>
+</ul>
+</div>
+  
+  <br></br> <br></br> <br></br> <br></br> <br></br> <br></br> <br></br><br></br><br></br><br></br><br></br>
+  
+  <script>
+  	  function myFunction() {
+	  document.getElementById("myDropdown").classList.toggle("show");
+	}
+
+	// Close the dropdown menu if the user clicks outside of it
+	window.onclick = function(event) {
+	  if (!event.target.matches('.dropbtn')) {
+		var dropdowns = document.getElementsByClassName("dropdown-content");
+		var i;
+		for (i = 0; i < dropdowns.length; i++) {
+		  var openDropdown = dropdowns[i];
+		  if (openDropdown.classList.contains('show')) {
+			openDropdown.classList.remove('show');
+		  }
+		}
+	  }
+	}
+/* For selecting seats and turing it green +changing the text at the bottom*/
+	$(document).ready(function(){
+  $("div.seat:not(.sold)").click(function(){
+	$(this).css("background-color", "green");
+	$("#standard").text("You have selected Standard seat for a price of SR.55");
+	$("#stdpre").attr( "onclick","AddProduct(this, 55)");
+  });
+  
+    $("div.premium.seat:not(.sold)").click(function(){
+	$(this).css("background-color", "green");
+	$("#standard").text("You have selected Premuium seat for a price of SR.65");
+	$("#stdpre").attr("onclick","AddProduct(this, 65)");
+  });
+
+});
+
+
+
+//for calculating the total
+	var p = 0.0;
+	var counter = 0.0;
+
+	function AddProduct(element, pr)
+	{   window.alert("item has been sucessfully added to your cart!");
+		counter++;
+		var c = document.getElementById("itemno");
+		c.innerHTML = counter;
+		var t = document.getElementById("total");
+		p += parseFloat(pr);
+		t.innerHTML=" "+ p +" SAR";
+
+	}
+  </script>
+  
+  
+	<div class="movie-buttons" style="padding:10px;padding-top:40px;">
+      <button onclick="myFunction()" class="dropbtn">Select Time</button>
+		<div id="myDropdown" class="dropdown-content">
+		<a href="SeatSelection.html">9:00AM to 11:35AM</a>
+		<a href="SeatSelection.html">3:00PM to 5:35PM</a>
+		<a href="SeatSelection.html">9:35PM to 11:00PM</a>
+		<a href="SeatSelection.html">12:00AM to 2:35AM</a>
+		</div>
+	</div>
+    <ul class="showcase">
+      <li>
+        <div class="available"></div>
+        <small>Available</small>
+      </li>
+      <li>
+        <div class="seat selected"></div>
+        <small>Selected</small>
+      </li>
+      <li>
+        <div class="seat sold"></div>
+        <small>Sold</small>
+      </li>
+    </ul>
+    <div class="container">
+      <div class="screen"></div>
+<h3><center>Standard</center></h3>
+      <div class="row">
+        <div class="seat"></div> 
+        <div class="seat"></div>
+        <div class="seat"></div>
+        <div class="seat"></div>
+        <div class="seat"></div>
+        <div class="seat"></div>
+        <div class="seat"></div>
+        <div class="seat"></div>
+      </div>
+
+      <div class="row">
+        <div class="seat"></div>
+        <div class="seat"></div>
+        <div class="seat"></div>
+        <div class="seat sold"></div>
+        <div class="seat sold"></div>
+        <div class="seat"></div>
+        <div class="seat"></div>
+        <div class="seat"></div>
+      </div>
+      <div class="row">
+        <div class="seat"></div>
+        <div class="seat"></div>
+        <div class="seat"></div>
+        <div class="seat"></div>
+        <div class="seat"></div>
+        <div class="seat"></div>
+        <div class="seat sold"></div>
+        <div class="seat sold"></div>
+      </div>
+      <div class="row">
+        <div class="seat"></div>
+        <div class="seat"></div>
+        <div class="seat"></div>
+        <div class="seat"></div>
+        <div class="seat"></div>
+        <div class="seat"></div>
+        <div class="seat"></div>
+        <div class="seat"></div>
+      </div>
+      <div class="row">
+        <div class="seat"></div>
+        <div class="seat"></div>
+        <div class="seat"></div>
+        <div class="seat sold"></div>
+        <div class="seat sold"></div>
+        <div class="seat"></div>
+        <div class="seat"></div>
+        <div class="seat"></div>
+      </div>
+      <div class="row">
+        <div class="seat"></div>
+        <div class="seat"></div>
+        <div class="seat"></div>
+        <div class="seat"></div>
+        <div class="seat sold"></div>
+        <div class="seat sold"></div>
+        <div class="seat sold"></div>
+        <div class="seat"></div>
+      </div>
+    </div>
+<h3><center>Premium</center></h3>
+      <div class="row">
+        <div class="premium seat"></div>
+        <div class="premium seat"></div>
+        <div class="premium seat"></div>
+        <div class="premium seat"></div>
+        <div class="premium seat"></div>
+        <div class="seat sold"></div>
+        <div class="seat sold"></div>
+        <div class="premium seat"></div>
+        <div class="premium seat"></div>
+        <div class="premium seat"></div>
+      </div>
+      <div class="row">
+        <div class="premium seat"></div>
+        <div class="premium seat"></div>
+        <div class="premium seat"></div>
+        <div class="premium seat"></div>
+        <div class="seat sold"></div>
+        <div class="seat sold"></div>
+        <div class="seat sold"></div>
+        <div class="seat sold"></div>
+        <div class="premium seat"></div>
+        <div class="premium seat"></div>
+      </div>
+       <div class="row">
+        <div class="premium seat"></div>
+        <div class="premium seat"></div>
+        <div class="premium seat"></div>
+        <div class="premium seat"></div>
+        <div class="premium seat"></div>
+        <div class="premium seat"></div>
+        <div class="seat sold"></div>
+        <div class="seat sold"></div>
+        <div class="seat sold"></div>
+        <div class="premium seat"></div>
+      </div>
+    </div>
+
+    </div>
+
+
+    <p id="standard" style="padding-top:10px;">
+      You have selected no seat for a price of SR.0
+    </p> 
+	<div style="padding-top:10px;"><button id="stdpre" > Add to Cart </button></div><!-- hide this when nothing is selected, show when seat is selected -->
+	<div style="padding-top:20px;" >
+		<div class="cart" style="width:250px ;">
+          <p style="text-align:left; color: black; font-family: 'Playfair Display SC', serif;">My Cart:
+          <br>Number of seats selected: <span id = "itemno" style="font-family: 'Playfair Display SC', serif;"></span> 
+          <br>Total price: <span id = "total" style="font-family: 'Playfair Display SC', serif;"></span> </p>
+    </div> </div>
+	
+	<br></br>
+	<button style="border-style:inset;"><a href="Ticket.html"style="text-decoration:none;padding:10px;padding-top:20px;padding-bottom:20px;
+										font-weight:bold;">  Proceed to checkout </a></button>
+    <script src="script.js"></script>
+	<br></br>
+	 <a href="SeatSelectionVIP.html" style="text-decoration:none;" >Click here to view advanced VIP Seats</a> 
+    
+  </body>
+  
+  <br></br>
+ 
+<div id="f1">
+ <a href="SelectSeats.html"> Back </a>
+ 
+ <p>COPYRIGHT &copy; 2023 SKY CINEMA ALL RIGHT RESERVED</p></div>
+
+   
+	
+</html>
